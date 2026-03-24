@@ -1,4 +1,4 @@
-from service.config import qwen_client, deepseek_client
+from config.chat import qwen_client, deepseek_client
 
 async def qwen_chat(message: str):
   try:

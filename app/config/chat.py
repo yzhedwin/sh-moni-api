@@ -1,7 +1,6 @@
-import os
-from dotenv import load_dotenv
 from openai import OpenAI
-from supabase import create_client, Client
+from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
@@ -13,11 +12,3 @@ qwen_client = OpenAI(
     base_url="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
 )
 deepseek_client = OpenAI(api_key=os.environ.get('DEEPSEEK_API_KEY'), base_url="https://api.deepseek.com")
-
-SUPABASE_URL = os.getenv("SUPABASE_URL")
-SUPABASE_KEY = os.getenv("SUPABASE_KEY")
-SUPABASE_JWKS_URL = f"{SUPABASE_URL}/auth/v1/keys"
-ALGORITHM = "RS256"
-
-
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)

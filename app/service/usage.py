@@ -1,4 +1,4 @@
-from service.config import supabase
+from config.supabase import supabase
 from fastapi import HTTPException
 from datetime import date
 

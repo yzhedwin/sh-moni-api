@@ -1,7 +1,7 @@
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from supabase import Client
-from service.config import supabase
+from config.supabase import supabase
 
 security = HTTPBearer()
 def get_user_from_db(supabase: Client, user_id: str):
